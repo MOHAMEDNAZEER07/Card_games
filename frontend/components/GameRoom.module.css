@@ -1,0 +1,465 @@
+.room {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.roomHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: linear-gradient(145deg, #2d3748, #1a202c);
+  border-radius: 15px;
+  border: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+.roomInfo h2 {
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.roomId {
+  color: #ffd700;
+  font-family: monospace;
+  font-size: 1.2rem;
+}
+
+.playerName {
+  color: #cbd5e0;
+  margin: 0;
+}
+
+.leaveButton {
+  padding: 0.75rem 1.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  border-radius: 8px;
+  color: #cbd5e0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.leaveButton:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 215, 0, 0.4);
+}
+
+.waiting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 1.5rem;
+}
+
+.waiting h3 {
+  color: #ffd700;
+  font-size: 1.8rem;
+}
+
+.waiting p {
+  color: #cbd5e0;
+  font-size: 1.1rem;
+}
+
+.waiting strong {
+  color: #ffd700;
+  font-size: 1.3rem;
+}
+
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 5px solid rgba(255, 215, 0, 0.3);
+  border-top-color: #ffd700;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.playersList {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1rem 2rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.gameArea {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.instructions {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.instructions h3 {
+  color: #ffd700;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.opponentReady {
+  color: #4ade80;
+  font-size: 1.1rem;
+  animation: pulse 1.5s infinite;
+}
+
+.characterGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.characterCard {
+  background: linear-gradient(145deg, #2d3748, #1a202c);
+  border-radius: 15px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid rgba(255, 215, 0, 0.2);
+}
+
+.characterCard:hover {
+  transform: translateY(-5px);
+  border-color: #ffd700;
+  box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+}
+
+.charImage {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 0.5rem;
+}
+
+.characterCard h4 {
+  color: #ffd700;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.miniStats {
+  display: flex;
+  justify-content: space-around;
+  color: #cbd5e0;
+  font-size: 0.9rem;
+}
+
+.selectionArea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.selectedCharCard {
+  background: linear-gradient(145deg, #2d3748, #1a202c);
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: center;
+  border: 3px solid #ffd700;
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+}
+
+.selectedCharCard img {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 1rem;
+}
+
+.selectedCharCard h3 {
+  color: #ffd700;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.race {
+  color: #a0aec0;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.attributeSelection {
+  width: 100%;
+  max-width: 800px;
+}
+
+.attributeSelection h4 {
+  color: #cbd5e0;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+}
+
+.attributeButtons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.attributeButton {
+  background: linear-gradient(145deg, #2d3748, #1a202c);
+  border: 3px solid;
+  border-radius: 15px;
+  padding: 2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+.attributeButton:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+}
+
+.attrLabel {
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.attrValue {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.locked {
+  background: linear-gradient(145deg, #2d3748, #1a202c);
+  border-radius: 20px;
+  padding: 2rem;
+  border: 3px solid #4ade80;
+  animation: glow 2s infinite;
+}
+
+.lockedInfo {
+  text-align: center;
+}
+
+.lockedInfo h4 {
+  color: #cbd5e0;
+  margin-bottom: 1rem;
+}
+
+.lockedAttr {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin: 0.5rem 0;
+}
+
+.lockedValue {
+  font-size: 1.5rem;
+  color: #cbd5e0;
+  margin: 0;
+}
+
+.result {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 600px;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.resultCard {
+  background: linear-gradient(145deg, #2d3748, #1a202c);
+  border-radius: 20px;
+  padding: 3rem;
+  max-width: 1000px;
+  width: 100%;
+  border: 3px solid #ffd700;
+  box-shadow: 0 0 50px rgba(255, 215, 0, 0.5);
+}
+
+.resultTitle {
+  text-align: center;
+  color: #ffd700;
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  animation: pulse 2s infinite;
+}
+
+.resultPlayers {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.resultPlayer {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  padding: 2rem;
+  text-align: center;
+  flex: 1;
+  min-width: 250px;
+  position: relative;
+  border: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+.resultPlayer h3 {
+  color: #ffd700;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.resultImage {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 1rem;
+  border: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+.resultChar {
+  color: #cbd5e0;
+  font-size: 1.2rem;
+  margin: 0.5rem 0;
+}
+
+.resultAttr {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin: 0.5rem 0;
+}
+
+.resultValue {
+  color: #fff;
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0.5rem 0;
+}
+
+.vsResult {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #ffd700;
+}
+
+.winnerBadge {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(45deg, #ffd700, #ff8c00);
+  color: #1a1a2e;
+  padding: 0.5rem 1.5rem;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  box-shadow: 0 5px 15px rgba(255, 215, 0, 0.5);
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+}
+
+.resultActions {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.rematchButton {
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: linear-gradient(45deg, #4ade80, #22c55e);
+  color: white;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.rematchButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(74, 222, 128, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(74, 222, 128, 0.8);
+  }
+}
+
+@media (max-width: 768px) {
+  .roomHeader {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .characterGrid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  .selectedCharCard img {
+    width: 200px;
+    height: 200px;
+  }
+
+  .attributeButtons {
+    grid-template-columns: 1fr;
+  }
+
+  .resultPlayers {
+    flex-direction: column;
+  }
+
+  .vsResult {
+    transform: rotate(90deg);
+    font-size: 2rem;
+  }
+}

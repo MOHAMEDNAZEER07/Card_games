@@ -1,0 +1,151 @@
+.card {
+  background: linear-gradient(145deg, #2d3748, #1a202c);
+  border-radius: 20px;
+  padding: 1.5rem;
+  width: 350px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+  border: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+.imageContainer {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  margin-bottom: 1rem;
+  border-radius: 15px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #4a5568, #2d3748);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.auraGlow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.3) 0%, transparent 70%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover .auraGlow {
+  opacity: 1;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.name {
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-align: center;
+  color: #ffd700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.race {
+  text-align: center;
+  color: #a0aec0;
+  font-size: 0.9rem;
+  margin-top: -0.5rem;
+}
+
+.healthBarContainer {
+  margin: 0.5rem 0;
+}
+
+.healthBarBg {
+  width: 100%;
+  height: 20px;
+  background: #1a202c;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.healthBarFill {
+  height: 100%;
+  transition: width 0.5s ease-in-out;
+  border-radius: 10px;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.healthText {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #cbd5e0;
+  margin-top: 0.3rem;
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.statLabel {
+  color: #cbd5e0;
+  font-size: 0.9rem;
+}
+
+.statValue {
+  color: #ffd700;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.attacking {
+  animation: attack 0.6s ease-in-out;
+}
+
+.damaged {
+  animation: damageFlash 0.3s ease-in-out;
+}
+
+@keyframes attack {
+  0% {
+    transform: translateX(0) scale(1);
+  }
+  50% {
+    transform: translateX(20px) scale(1.05);
+  }
+  100% {
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes damageFlash {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.5) saturate(2) hue-rotate(-20deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .card {
+    width: 100%;
+    max-width: 350px;
+  }
+}
